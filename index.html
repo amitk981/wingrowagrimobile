@@ -1,0 +1,2208 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Wingrow Mobile Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #f4f6fb;
+            --bg-soft: #edf1f8;
+            --surface: #ffffff;
+            --surface-soft: #f8faff;
+            --border: #d8e1ee;
+            --text: #15223b;
+            --text-soft: #6f829f;
+            --primary: #ff1a75;
+            --market-id: #565ee8;
+            --primary-soft: rgba(255, 26, 117, 0.1);
+            --success: #0ea76f;
+            --warn: #d77a00;
+            --danger: #cc294b;
+            --blue: #2f62d6;
+            --shadow-1: 0 10px 24px -18px rgba(15, 23, 42, 0.5);
+            --shadow-2: 0 20px 44px -26px rgba(15, 23, 42, 0.42);
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --radius-xl: 24px;
+            --text-xs: 11px;
+            --text-sm: 13px;
+            --text-md: 15px;
+            --text-lg: 18px;
+        }
+
+        body.theme-dark {
+            --bg: #160f17;
+            --bg-soft: #1e1420;
+            --surface: #251726;
+            --surface-soft: #2f1d2d;
+            --border: rgba(255, 115, 179, 0.25);
+            --text: #f2f6ff;
+            --text-soft: #acbad3;
+            --market-id: #9fa7ff;
+            --primary-soft: rgba(255, 26, 117, 0.18);
+            --shadow-1: 0 14px 26px -16px rgba(0, 0, 0, 0.8);
+            --shadow-2: 0 30px 52px -28px rgba(0, 0, 0, 0.88);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: "Inter", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+            background: radial-gradient(circle at top left, var(--bg-soft) 0%, var(--bg) 42%, var(--bg) 100%);
+            color: var(--text);
+            -webkit-font-smoothing: antialiased;
+            text-rendering: optimizeLegibility;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+            line-height: 1;
+            vertical-align: middle;
+            font-size: 20px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .screen {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        .lock-scroll {
+            overflow: hidden;
+        }
+
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            min-height: 100svh;
+        }
+
+        .login-card {
+            width: min(100%, 390px);
+            border: 1px solid var(--border);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, #fff 4%), var(--surface));
+            border-radius: 26px;
+            box-shadow: var(--shadow-2);
+            padding: 20px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .brand-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: var(--primary);
+            color: #fff;
+            display: grid;
+            place-items: center;
+            box-shadow: 0 14px 24px -18px rgba(255, 26, 117, 0.95);
+            font-weight: 700;
+        }
+
+        .brand-icon .material-symbols-outlined {
+            font-size: 24px;
+            font-variation-settings: 'FILL' 1, 'wght' 550, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .brand-meta {
+            display: grid;
+            gap: 2px;
+        }
+
+        .brand-meta span {
+            color: var(--text-soft);
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .brand-meta h1 {
+            margin: 0;
+            font-size: 32px;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .helper-text {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.5;
+            color: var(--text-soft);
+        }
+
+        .field {
+            display: grid;
+            gap: 6px;
+        }
+
+        .field label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            font-weight: 700;
+            color: var(--text-soft);
+        }
+
+        .input,
+        .select,
+        .textarea {
+            width: 100%;
+            min-height: 46px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text);
+            font-size: var(--text-lg);
+            padding: 0 14px;
+            outline: none;
+            transition: border-color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .input:focus,
+        .select:focus,
+        .textarea:focus {
+            border-color: color-mix(in srgb, var(--primary) 56%, var(--border));
+            box-shadow: 0 0 0 3px rgba(255, 26, 117, 0.12);
+        }
+
+        .textarea {
+            min-height: 120px;
+            padding: 12px 14px;
+            resize: vertical;
+            line-height: 1.42;
+        }
+
+        .inline-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            color: var(--text-soft);
+            font-size: 13px;
+        }
+
+        .button {
+            border: 1px solid transparent;
+            border-radius: 14px;
+            min-height: 46px;
+            padding: 0 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: var(--text-md);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: transform 140ms ease, background 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+            width: 100%;
+        }
+
+        .button .material-symbols-outlined {
+            font-size: 18px;
+            font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .button:active {
+            transform: scale(0.99);
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 16px 30px -20px rgba(255, 26, 117, 0.9);
+        }
+
+        .button-primary:hover {
+            background: color-mix(in srgb, var(--primary) 88%, #fff 12%);
+        }
+
+        .button-outline {
+            border-color: var(--border);
+            background: var(--surface);
+            color: var(--text);
+        }
+
+        .button-ghost {
+            background: var(--surface-soft);
+            border-color: var(--border);
+            color: var(--text-soft);
+        }
+
+        .app-shell {
+            min-height: 100svh;
+            position: relative;
+        }
+
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 74px;
+            padding: 8px 14px;
+            border-bottom: 1px solid var(--border);
+            background: color-mix(in srgb, var(--surface) 94%, transparent);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 40;
+        }
+
+        .topbar-heading {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .topbar-heading-text {
+            display: grid;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .topbar-brand {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-soft);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .topbar-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            min-width: 18px;
+            align-self: stretch;
+        }
+
+        .topbar-logo .material-symbols-outlined {
+            font-size: 18px;
+            font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .topbar-title {
+            margin: 0;
+            font-size: 22px;
+            letter-spacing: -0.025em;
+            line-height: 1;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--surface-soft);
+            color: var(--text-soft);
+            font-size: 20px;
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: transform 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+        }
+
+        .icon-btn:hover {
+            transform: translateY(-1px);
+            border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
+            color: var(--primary);
+            box-shadow: 0 10px 22px -16px rgba(15, 23, 42, 0.66);
+        }
+
+        .content {
+            padding: 82px 14px calc(86px + env(safe-area-inset-bottom));
+            min-height: 100svh;
+            overflow-y: auto;
+            display: grid;
+            gap: 14px;
+        }
+
+        .tab-view {
+            display: none;
+            gap: 14px;
+        }
+
+        .tab-view.active {
+            display: grid;
+        }
+
+        .section-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, #fff 4%), var(--surface));
+            box-shadow: var(--shadow-1);
+            padding: 14px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .section-title {
+            margin: 0;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--text-soft);
+            font-weight: 700;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .kpi {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 10px;
+            background: var(--surface-soft);
+            display: grid;
+            gap: 4px;
+        }
+
+        .kpi .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: var(--text-soft);
+            font-weight: 700;
+        }
+
+        .kpi .value {
+            font-size: 30px;
+            line-height: 1;
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .kpi .meta {
+            font-size: 12px;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .record-card {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, #fff 4%), var(--surface));
+            box-shadow: var(--shadow-1);
+            overflow: hidden;
+        }
+
+        .record-head {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .record-id {
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1;
+            letter-spacing: 0.01em;
+            color: var(--primary);
+        }
+
+        #tab-finalization .record-id,
+        #tab-onboarding .record-id {
+            color: var(--market-id);
+        }
+
+        .record-date {
+            margin-top: 4px;
+            color: var(--text-soft);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .record-body {
+            display: grid;
+            gap: 10px;
+            padding: 12px;
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .mini-grid.single {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .kv {
+            display: grid;
+            gap: 2px;
+        }
+
+        .kv .k {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 700;
+            color: var(--text-soft);
+        }
+
+        .kv .v {
+            font-size: 16px;
+            line-height: 1.3;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .chip {
+            border: 1px solid transparent;
+            border-radius: 999px;
+            min-height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 10px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .chip-new {
+            background: color-mix(in srgb, var(--surface-soft) 92%, transparent);
+            border-color: var(--border);
+            color: var(--text-soft);
+        }
+
+        .chip-review {
+            background: color-mix(in srgb, var(--warn) 14%, transparent);
+            border-color: color-mix(in srgb, var(--warn) 40%, transparent);
+            color: var(--warn);
+        }
+
+        .chip-approved {
+            background: color-mix(in srgb, var(--success) 16%, transparent);
+            border-color: color-mix(in srgb, var(--success) 40%, transparent);
+            color: var(--success);
+        }
+
+        .chip-rejected {
+            background: color-mix(in srgb, var(--danger) 14%, transparent);
+            border-color: color-mix(in srgb, var(--danger) 40%, transparent);
+            color: var(--danger);
+        }
+
+        .chip-muted {
+            background: color-mix(in srgb, var(--text-soft) 14%, transparent);
+            border-color: color-mix(in srgb, var(--text-soft) 40%, transparent);
+            color: var(--text-soft);
+        }
+
+        .status-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            text-align: right;
+            gap: 4px;
+        }
+
+        .status-time {
+            font-size: 12px;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .action-row .button {
+            width: auto;
+            min-width: 136px;
+            min-height: 40px;
+            border-radius: 12px;
+            font-size: 14px;
+            padding-inline: 14px;
+        }
+
+        .button-success {
+            border-color: color-mix(in srgb, var(--success) 38%, transparent);
+            background: color-mix(in srgb, var(--success) 15%, transparent);
+            color: var(--success);
+        }
+
+        .button-blue {
+            border-color: color-mix(in srgb, var(--blue) 34%, transparent);
+            background: color-mix(in srgb, var(--blue) 13%, transparent);
+            color: var(--blue);
+        }
+
+        .button-danger {
+            border-color: color-mix(in srgb, var(--danger) 34%, transparent);
+            background: color-mix(in srgb, var(--danger) 11%, transparent);
+            color: var(--danger);
+        }
+
+        .button-disabled {
+            background: color-mix(in srgb, var(--text-soft) 14%, transparent);
+            border-color: color-mix(in srgb, var(--text-soft) 32%, transparent);
+            color: var(--text-soft);
+            pointer-events: none;
+        }
+
+        .progress-shell {
+            height: 8px;
+            width: 100%;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--text-soft) 18%, transparent);
+            overflow: hidden;
+        }
+
+        .progress-value {
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--success), #22c55e);
+        }
+
+        .progress-meta {
+            margin-top: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-soft);
+            font-weight: 700;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .toolbar .input {
+            flex: 1;
+        }
+
+        .pill {
+            min-height: 34px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0 10px;
+            background: var(--surface-soft);
+            color: var(--text-soft);
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .app-footnote {
+            text-align: center;
+            font-size: 11px;
+            color: var(--text-soft);
+            margin-top: 6px;
+            opacity: 0.9;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            left: 10px;
+            right: 10px;
+            bottom: calc(10px + env(safe-area-inset-bottom));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            background: color-mix(in srgb, var(--surface) 96%, transparent);
+            box-shadow: var(--shadow-2);
+            padding: 6px;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 4px;
+            z-index: 45;
+        }
+
+        .tab-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            border-radius: 12px;
+            padding: 6px 2px;
+            min-height: 54px;
+            display: grid;
+            justify-items: center;
+            gap: 2px;
+            color: var(--text-soft);
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .tab-btn .i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+        }
+
+        .tab-btn .i .material-symbols-outlined {
+            font-size: 19px;
+        }
+
+        .tab-btn.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border-color: color-mix(in srgb, var(--primary) 28%, transparent);
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 14, 30, 0.46);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 70;
+            display: none;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .sheet {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, #fff 4%), var(--surface));
+            display: flex;
+            flex-direction: column;
+            transform: translateY(100%);
+            transition: transform 220ms ease;
+        }
+
+        .modal.active .sheet {
+            transform: translateY(0);
+        }
+
+        .sheet-header {
+            position: sticky;
+            top: 0;
+            z-index: 3;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            background: color-mix(in srgb, var(--surface) 95%, transparent);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: grid;
+            gap: 8px;
+        }
+
+        .sheet-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sheet-title {
+            margin: 0;
+            font-size: 34px;
+            line-height: 0.95;
+            letter-spacing: -0.04em;
+        }
+
+        .draft-tag {
+            min-height: 30px;
+            padding: 0 10px;
+            border-radius: 999px;
+            border: 1px solid color-mix(in srgb, #f3c44f 60%, transparent);
+            background: color-mix(in srgb, #f3c44f 22%, transparent);
+            color: #b06b00;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sheet-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-soft);
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .wizard-shell {
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            border-bottom: 1px solid var(--border);
+            background: color-mix(in srgb, var(--surface) 95%, transparent);
+            padding: 10px 14px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .wizard-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-soft);
+        }
+
+        .wizard-head .lead {
+            color: var(--primary);
+        }
+
+        .wizard-track {
+            height: 4px;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--text-soft) 22%, transparent);
+            overflow: hidden;
+        }
+
+        .wizard-progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--success), #20b47a);
+            transition: width 220ms ease;
+        }
+
+        .wizard-steps {
+            display: grid;
+            gap: 8px;
+        }
+
+        .wizard-steps.count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .wizard-steps.count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        .wizard-steps.count-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+        .wizard-node {
+            display: grid;
+            justify-items: center;
+            gap: 5px;
+            text-align: center;
+        }
+
+        .wizard-dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--surface-soft) 90%, transparent);
+            color: var(--text-soft);
+            display: grid;
+            place-items: center;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .wizard-node.active .wizard-dot {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+            box-shadow: 0 12px 24px -18px rgba(255, 26, 117, 0.92);
+        }
+
+        .wizard-node.done .wizard-dot {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        .wizard-node span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-soft);
+            font-weight: 600;
+        }
+
+        .wizard-node.active span {
+            color: var(--primary);
+        }
+
+        .wizard-node.done span {
+            color: var(--success);
+        }
+
+        .sheet-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px;
+            display: grid;
+            gap: 14px;
+        }
+
+        .sheet-step {
+            display: grid;
+            gap: 14px;
+        }
+
+        .notice {
+            border: 1px solid color-mix(in srgb, var(--danger) 32%, transparent);
+            background: color-mix(in srgb, var(--danger) 9%, transparent);
+            color: var(--danger);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            display: grid;
+            gap: 4px;
+        }
+
+        .notice strong {
+            font-size: 16px;
+        }
+
+        .static-card {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface-soft);
+            padding: 12px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .field-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .field-grid.two {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .field-grid.three {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .field-grid .full {
+            grid-column: 1 / -1;
+        }
+
+        .subsection {
+            display: grid;
+            gap: 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            background: color-mix(in srgb, var(--surface-soft) 84%, transparent);
+        }
+
+        .subsection h4 {
+            margin: 0;
+            font-size: 19px;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            font-weight: 700;
+        }
+
+        .option-pills {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .option-pill {
+            min-height: 38px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            padding: 0 14px;
+            background: var(--surface);
+            color: var(--text-soft);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .option-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #fff;
+        }
+
+        .upload-box {
+            border: 2px dashed color-mix(in srgb, var(--border) 90%, transparent);
+            border-radius: var(--radius-md);
+            min-height: 110px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: var(--text-soft);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            background: color-mix(in srgb, var(--surface-soft) 90%, transparent);
+            padding: 12px;
+        }
+
+        .upload-box .material-symbols-outlined {
+            display: block;
+            font-size: 28px;
+            margin-bottom: 6px;
+            color: color-mix(in srgb, var(--text-soft) 86%, transparent);
+        }
+
+        .cost-row {
+            display: grid;
+            grid-template-columns: 1fr 120px auto;
+            gap: 8px;
+            align-items: end;
+        }
+
+        .cost-row .button {
+            width: 38px;
+            min-height: 46px;
+            padding: 0;
+            border-radius: 12px;
+        }
+
+        .sheet-footer {
+            position: sticky;
+            bottom: 0;
+            z-index: 3;
+            border-top: 1px solid var(--border);
+            background: color-mix(in srgb, var(--surface) 95%, transparent);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+            display: grid;
+            gap: 8px;
+        }
+
+        .sheet-footer-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .sheet-footer-row.single {
+            grid-template-columns: 1fr;
+        }
+
+        .sheet-footer-main {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        .toast-host {
+            position: fixed;
+            left: 12px;
+            right: 12px;
+            bottom: calc(84px + env(safe-area-inset-bottom));
+            z-index: 120;
+            display: grid;
+            gap: 8px;
+            pointer-events: none;
+        }
+
+        .toast {
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            background: color-mix(in srgb, var(--surface) 97%, transparent);
+            box-shadow: var(--shadow-2);
+            padding: 10px 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+            animation: rise 220ms ease;
+        }
+
+        @keyframes rise {
+            from { transform: translateY(8px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @media (max-width: 359px) {
+            .field-grid.two,
+            .field-grid.three,
+            .mini-grid {
+                grid-template-columns: 1fr;
+            }
+            .sheet-title {
+                font-size: 34px;
+            }
+            .cost-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="theme-light">
+    <div id="loginScreen" class="screen login-screen">
+        <div class="login-card">
+            <div class="brand-row">
+                <div class="brand-icon"><span class="material-symbols-outlined">agriculture</span></div>
+                <div class="brand-meta">
+                    <span>Wingrow Admin</span>
+                    <h1>Sign in</h1>
+                </div>
+            </div>
+            <p class="helper-text">Access proposal initiation, scouting workflows, location finalization, and market onboarding in a mobile-first workspace.</p>
+
+            <div class="field">
+                <label>Email</label>
+                <input class="input" type="email" placeholder="name@wingrow.in" />
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input class="input" type="password" placeholder="••••••••" />
+            </div>
+            <div class="inline-row">
+                <label><input type="checkbox" /> Remember me</label>
+                <span style="color: var(--primary); font-weight: 700;">Forgot password?</span>
+            </div>
+            <button class="button button-primary" onclick="signIn()">Continue to Dashboard</button>
+            <div class="app-footnote">© 2024 Wingrow Market Operations. Supporting inclusive agri-ecosystems in Maharashtra.</div>
+        </div>
+    </div>
+
+    <div id="appScreen" class="screen app-shell hidden">
+        <header class="topbar">
+            <div class="topbar-heading">
+                <span class="topbar-logo"><span class="material-symbols-outlined">agriculture</span></span>
+                <div class="topbar-heading-text">
+                    <span class="topbar-brand">Wingrow Agritech</span>
+                    <h2 id="topbarTitle" class="topbar-title">Dashboard</h2>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <button class="icon-btn" onclick="showToast('No new notifications')"><span class="material-symbols-outlined">notifications</span></button>
+                <button id="themeBtn" class="icon-btn" onclick="toggleTheme()"><span id="themeIcon" class="material-symbols-outlined">dark_mode</span></button>
+            </div>
+        </header>
+
+        <main class="content" id="appContent">
+            <section id="tab-dashboard" class="tab-view active">
+                <article class="section-card">
+                    <h3 class="section-title">Live Overview</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi">
+                            <span class="label">Proposal Initiation</span>
+                            <p class="value">1,248</p>
+                            <span class="meta">Drafts, reviews, approvals</span>
+                        </div>
+                        <div class="kpi">
+                            <span class="label">Location Hunting</span>
+                            <p class="value">142</p>
+                            <span class="meta">Sites in scouting pipeline</span>
+                        </div>
+                        <div class="kpi">
+                            <span class="label">Location Finalization</span>
+                            <p class="value">67</p>
+                            <span class="meta">Markets in second review</span>
+                        </div>
+                        <div class="kpi">
+                            <span class="label">Market Onboarding</span>
+                            <p class="value">242</p>
+                            <span class="meta">Markets across onboarding stages</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="section-card">
+                    <h3 class="section-title">Workflow Navigation</h3>
+                    <div class="list">
+                        <div class="record-card">
+                            <div class="record-body">
+                                <div class="kv"><span class="k">Proposal Initiation</span><span class="v">Continue pending proposals</span></div>
+                                <button class="button button-primary" onclick="switchTab('proposal')">Open Proposal Initiation</button>
+                            </div>
+                        </div>
+                        <div class="record-card">
+                            <div class="record-body">
+                                <div class="kv"><span class="k">Location Hunting</span><span class="v">Review and act on scouting pipeline</span></div>
+                                <button class="button button-outline" onclick="switchTab('hunting')">Open Location Hunting</button>
+                            </div>
+                        </div>
+                        <div class="record-card">
+                            <div class="record-body">
+                                <div class="kv"><span class="k">Market Onboarding</span><span class="v">Process approved locations</span></div>
+                                <button class="button button-outline" onclick="switchTab('onboarding')">Open Market Onboarding</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <div class="app-footnote">© 2024 Wingrow Market Operations. Supporting inclusive agri-ecosystems in Maharashtra.</div>
+            </section>
+
+            <section id="tab-proposal" class="tab-view">
+                <article class="section-card">
+                    <h3 class="section-title">Proposal Initiation Dashboard</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi"><span class="label">Total</span><p class="value">1,248</p><span class="meta">All proposals</span></div>
+                        <div class="kpi"><span class="label">In Review</span><p class="value">42</p><span class="meta">Pending approval</span></div>
+                        <div class="kpi"><span class="label">Approved</span><p class="value">856</p><span class="meta">Ready for scouting</span></div>
+                        <div class="kpi"><span class="label">Expected No of Stalls</span><p class="value">4,280</p><span class="meta">Q4 forecast</span></div>
+                    </div>
+                    <button class="button button-primary" onclick="openFlow('proposal')"><span class="material-symbols-outlined">add</span>New Proposal</button>
+                    <div class="toolbar">
+                        <input class="input" placeholder="Search proposal, ID, or reference..." />
+                        <span class="pill">Status: All</span>
+                        <span class="pill">Action: All</span>
+                    </div>
+                </article>
+
+                <article class="section-card">
+                    <div class="list">
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-2023-095</div>
+                                    <div class="record-date">Just now • 11:20</div>
+                                </div>
+                                <div class="status-block">
+                                    <span class="chip chip-new">Draft</span>
+                                </div>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">Initiator</span><span class="v">Dinesh K.</span></div>
+                                    <div class="kv"><span class="k">Market Area</span><span class="v">Wakad, Pune</span></div>
+                                    <div class="kv"><span class="k">Reference</span><span class="v">Ramesh Powar</span></div>
+                                    <div class="kv"><span class="k">Contact</span><span class="v">+91 91223 44556</span></div>
+                                    <div class="kv"><span class="k">Assigned Officer</span><span class="v">Meera Patil</span></div>
+                                    <div class="kv"><span class="k">Docs</span><span class="v">5</span></div>
+                                </div>
+                                <div class="action-row">
+                                    <button class="button button-outline" onclick="showToast('Action menu opened')"><span class="material-symbols-outlined">more_vert</span></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-2023-093</div>
+                                    <div class="record-date">Today • 08:15</div>
+                                </div>
+                                <div class="status-block">
+                                    <span class="chip chip-review">In Review</span>
+                                </div>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">Initiator</span><span class="v">Sanjay P.</span></div>
+                                    <div class="kv"><span class="k">Market Area</span><span class="v">Dadar, Mumbai</span></div>
+                                    <div class="kv"><span class="k">Reference</span><span class="v">Kiran Shah</span></div>
+                                    <div class="kv"><span class="k">Contact</span><span class="v">+91 98881 22334</span></div>
+                                    <div class="kv"><span class="k">Assigned Officer</span><span class="v">Meera Patil</span></div>
+                                    <div class="kv"><span class="k">Docs</span><span class="v">5</span></div>
+                                </div>
+                                <div class="action-row">
+                                    <button class="button button-outline" onclick="showToast('Action menu opened')"><span class="material-symbols-outlined">more_vert</span></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-2023-018</div>
+                                    <div class="record-date">Feb 13 • 10:05 AM</div>
+                                </div>
+                                <div class="status-block">
+                                    <span class="chip chip-approved">Approved</span>
+                                </div>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">Initiator</span><span class="v">Vrinda K.</span></div>
+                                    <div class="kv"><span class="k">Market Area</span><span class="v">Pimple Saudagar</span></div>
+                                    <div class="kv"><span class="k">Reference</span><span class="v">Anil D.</span></div>
+                                    <div class="kv"><span class="k">Contact</span><span class="v">+91 97650 88991</span></div>
+                                    <div class="kv"><span class="k">Assigned Officer</span><span class="v">Mayur S.</span></div>
+                                    <div class="kv"><span class="k">Docs</span><span class="v">6</span></div>
+                                </div>
+                                <div class="action-row">
+                                    <button class="button button-outline" onclick="showToast('Action menu opened')"><span class="material-symbols-outlined">more_vert</span></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="app-footnote">Showing 1-3 of 1,248 proposals</div>
+                </article>
+                <div class="app-footnote">© 2024 Wingrow Market Operations. Supporting inclusive agri-ecosystems in Maharashtra.</div>
+            </section>
+
+            <section id="tab-hunting" class="tab-view">
+                <article class="section-card">
+                    <h3 class="section-title">Location Hunting Dashboard</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi"><span class="label">New</span><p class="value">18</p><span class="meta">Need scouting</span></div>
+                        <div class="kpi"><span class="label">In Review</span><p class="value">24</p><span class="meta">Awaiting decision</span></div>
+                        <div class="kpi"><span class="label">Approved</span><p class="value">56</p><span class="meta">Ready for finalization</span></div>
+                        <div class="kpi"><span class="label">Pushed to Location Finalization</span><p class="value">44</p><span class="meta">Second approval phase</span></div>
+                    </div>
+                    <div class="toolbar">
+                        <input class="input" placeholder="Search location, proposal id, or pincode..." />
+                        <span class="pill">District: Pune</span>
+                        <span class="pill">Action: All</span>
+                    </div>
+                </article>
+
+                <article class="section-card">
+                    <div class="list">
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-2023-089</div>
+                                    <div class="record-date">Oct 24, 2023 • 10:45 AM</div>
+                                </div>
+                                <div class="status-block">
+                                    <span class="chip chip-approved">Approved</span>
+                                    <span class="status-time">Phase 2</span>
+                                </div>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">Initiator</span><span class="v">Mayur S.</span></div>
+                                    <div class="kv"><span class="k">Market Area</span><span class="v">Hadapsar Town</span></div>
+                                    <div class="kv"><span class="k">PIN</span><span class="v">411028</span></div>
+                                    <div class="kv"><span class="k">Reference</span><span class="v">Mr. Rajesh Kulkarni</span></div>
+                                </div>
+                                <div class="progress-shell"><div class="progress-value" style="width:92%"></div></div>
+                                <div class="progress-meta"><span>Completeness</span><strong>92/100</strong></div>
+                                <div class="action-row">
+                                    <button class="button button-success" onclick="openFlow('push')">Push to Location Finalization</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-2023-031</div>
+                                    <div class="record-date">Nov 01, 2023 • 09:30 AM</div>
+                                </div>
+                                <div class="status-block">
+                                    <span class="chip chip-review">In Review</span>
+                                    <span class="status-time">Phase 1</span>
+                                </div>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">Initiator</span><span class="v">Sana M.</span></div>
+                                    <div class="kv"><span class="k">Market Area</span><span class="v">Baner</span></div>
+                                    <div class="kv"><span class="k">PIN</span><span class="v">411045</span></div>
+                                    <div class="kv"><span class="k">Reference</span><span class="v">Vikram Rao</span></div>
+                                </div>
+                                <div class="progress-shell"><div class="progress-value" style="width:62%"></div></div>
+                                <div class="progress-meta"><span>Completeness</span><strong>62/100</strong></div>
+                                <div class="action-row">
+                                    <button class="button button-blue" onclick="showToast('Entry approved in Location Hunting')">Approve</button>
+                                    <button class="button button-danger" onclick="showToast('Entry rejected in Location Hunting')">Reject</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-2023-022</div>
+                                    <div class="record-date">Oct 30, 2023 • 02:45 PM</div>
+                                </div>
+                                <div class="status-block">
+                                    <span class="chip chip-new">New</span>
+                                    <span class="status-time">Phase 1</span>
+                                </div>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">Initiator</span><span class="v">Rahul K.</span></div>
+                                    <div class="kv"><span class="k">Market Area</span><span class="v">Wakad</span></div>
+                                    <div class="kv"><span class="k">PIN</span><span class="v">411057</span></div>
+                                    <div class="kv"><span class="k">Reference</span><span class="v">Suresh P.</span></div>
+                                </div>
+                                <div class="progress-shell"><div class="progress-value" style="width:45%"></div></div>
+                                <div class="progress-meta"><span>Completeness</span><strong>45/100</strong></div>
+                                <div class="action-row">
+                                    <button class="button button-primary" onclick="openFlow('scouting')"><span class="material-symbols-outlined">add</span>Create New Scouting Trip</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="app-footnote">Showing 1-3 of 142 locations</div>
+                </article>
+                <div class="app-footnote">© 2024 Wingrow Market Operations. Supporting inclusive agri-ecosystems in Maharashtra.</div>
+            </section>
+
+            <section id="tab-finalization" class="tab-view">
+                <article class="section-card">
+                    <h3 class="section-title">Location Finalization Dashboard</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi"><span class="label">In Review</span><p class="value">19</p><span class="meta">Need action</span></div>
+                        <div class="kpi"><span class="label">Approved</span><p class="value">28</p><span class="meta">Push to onboarding</span></div>
+                        <div class="kpi"><span class="label">Rejected</span><p class="value">8</p><span class="meta">Closed</span></div>
+                        <div class="kpi"><span class="label">Pushed to Onboarding</span><p class="value">12</p><span class="meta">Transferred</span></div>
+                    </div>
+                    <div class="toolbar">
+                        <input class="input" placeholder="Search market id, area, pincode..." />
+                        <span class="pill">Status: All</span>
+                        <span class="pill">Action: All</span>
+                    </div>
+                </article>
+
+                <article class="section-card">
+                    <div class="list">
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-PN-001</div>
+                                    <div class="record-date">Nov 12, 2025 • 10:15 AM</div>
+                                </div>
+                                <span class="chip chip-review">In Review</span>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">PIN Code</span><span class="v">411038</span></div>
+                                    <div class="kv"><span class="k">Market Name</span><span class="v">Kothrud Center</span></div>
+                                    <div class="kv"><span class="k">Category</span><span class="v">Premium</span></div>
+                                    <div class="kv"><span class="k">Households</span><span class="v">2,500+</span></div>
+                                    <div class="kv"><span class="k">Legal Status</span><span class="v">Agreement Signed</span></div>
+                                    <div class="kv"><span class="k">Finalized Rent</span><span class="v">₹ 30,000 / month</span></div>
+                                </div>
+                                <div class="action-row">
+                                    <button class="button button-blue" onclick="showToast('Approved in Location Finalization')">Approve</button>
+                                    <button class="button button-danger" onclick="showToast('Rejected in Location Finalization')">Reject</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-PN-003</div>
+                                    <div class="record-date">Nov 11, 2025 • 09:35 AM</div>
+                                </div>
+                                <span class="chip chip-approved">Approved</span>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">PIN Code</span><span class="v">411045</span></div>
+                                    <div class="kv"><span class="k">Market Name</span><span class="v">Baner Heights Market</span></div>
+                                    <div class="kv"><span class="k">Category</span><span class="v">Standard</span></div>
+                                    <div class="kv"><span class="k">Households</span><span class="v">1,800+</span></div>
+                                    <div class="kv"><span class="k">Legal Status</span><span class="v">Agreement Signed</span></div>
+                                    <div class="kv"><span class="k">Finalized Rent</span><span class="v">₹ 38,000 / month</span></div>
+                                </div>
+                                <div class="action-row">
+                                    <button class="button button-success" onclick="switchTab('onboarding'); openFlow('onboarding'); showToast('Opening onboarding form')">Push to Onboarding</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <div class="app-footnote">© 2024 Wingrow Market Operations. Supporting inclusive agri-ecosystems in Maharashtra.</div>
+            </section>
+
+            <section id="tab-onboarding" class="tab-view">
+                <article class="section-card">
+                    <h3 class="section-title">Market Onboarding Dashboard</h3>
+                    <div class="kpi-grid">
+                        <div class="kpi"><span class="label">Not Initiated</span><p class="value">42</p><span class="meta">Needs onboarding</span></div>
+                        <div class="kpi"><span class="label">In Review</span><p class="value">33</p><span class="meta">Pending decisions</span></div>
+                        <div class="kpi"><span class="label">Approved</span><p class="value">109</p><span class="meta">Ready to launch</span></div>
+                        <div class="kpi"><span class="label">Rejected</span><p class="value">18</p><span class="meta">Closed</span></div>
+                    </div>
+                    <div class="toolbar">
+                        <input class="input" placeholder="Search market id, location, manager..." />
+                        <span class="pill">Status: All</span>
+                        <span class="pill">Action: All</span>
+                    </div>
+                </article>
+
+                <article class="section-card">
+                    <div class="list">
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-PN-001</div>
+                                    <div class="record-date">Market Onboarding • In Review</div>
+                                </div>
+                                <span class="chip chip-review">In Review</span>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">Location</span><span class="v">Kothrud Center</span></div>
+                                    <div class="kv"><span class="k">PIN</span><span class="v">411038</span></div>
+                                    <div class="kv"><span class="k">Manager</span><span class="v">Rajesh Kumar</span></div>
+                                    <div class="kv"><span class="k">Finalized Rent</span><span class="v">₹ 30,000 / month</span></div>
+                                </div>
+                                <div class="action-row">
+                                    <button class="button button-blue" onclick="showToast('Approved in Market Onboarding')">Approve</button>
+                                    <button class="button button-danger" onclick="showToast('Rejected in Market Onboarding')">Reject</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="record-card">
+                            <div class="record-head">
+                                <div>
+                                    <div class="record-id">WGM-PN-002</div>
+                                    <div class="record-date">Not Initiated</div>
+                                </div>
+                                <span class="chip chip-new">Not Initiated</span>
+                            </div>
+                            <div class="record-body">
+                                <div class="mini-grid">
+                                    <div class="kv"><span class="k">Location</span><span class="v">Camp Market</span></div>
+                                    <div class="kv"><span class="k">PIN</span><span class="v">411001</span></div>
+                                    <div class="kv"><span class="k">Category</span><span class="v">Pending</span></div>
+                                    <div class="kv"><span class="k">Finalized Rent</span><span class="v">Pending</span></div>
+                                </div>
+                                <div class="action-row">
+                                    <button class="button button-primary" onclick="openFlow('onboarding')"><span class="material-symbols-outlined">add</span>New Market Onboarding</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                <div class="app-footnote">© 2024 Wingrow Market Operations. Supporting inclusive agri-ecosystems in Maharashtra.</div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <button class="tab-btn active" data-tab="dashboard" onclick="switchTab('dashboard')"><span class="i"><span class="material-symbols-outlined">dashboard</span></span><span>Dashboard</span></button>
+            <button class="tab-btn" data-tab="proposal" onclick="switchTab('proposal')"><span class="i"><span class="material-symbols-outlined">description</span></span><span>Proposal</span></button>
+            <button class="tab-btn" data-tab="hunting" onclick="switchTab('hunting')"><span class="i"><span class="material-symbols-outlined">location_searching</span></span><span>Hunting</span></button>
+            <button class="tab-btn" data-tab="finalization" onclick="switchTab('finalization')"><span class="i"><span class="material-symbols-outlined">task_alt</span></span><span>Finalize</span></button>
+            <button class="tab-btn" data-tab="onboarding" onclick="switchTab('onboarding')"><span class="i"><span class="material-symbols-outlined">domain_verification</span></span><span>Onboard</span></button>
+        </nav>
+    </div>
+
+    <!-- New Proposal -->
+    <div id="proposalModal" class="modal" data-flow="proposal">
+        <div class="sheet">
+            <header class="sheet-header">
+                <div class="sheet-title-row">
+                    <h2 class="sheet-title">Create New Proposal</h2>
+                    <button class="icon-btn" onclick="closeFlow('proposal')"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="draft-tag">Draft</span>
+                </div>
+                <div class="sheet-meta">
+                    <span>Auto ID: generated after save</span>
+                    <span>•</span>
+                    <span>Last saved: just now</span>
+                </div>
+            </header>
+
+            <div class="wizard-shell">
+                <div class="wizard-head"><span class="lead">Location</span><span id="proposalCounter">Step 1 of 3</span></div>
+                <div class="wizard-track"><div class="wizard-progress-fill"></div></div>
+                <div class="wizard-steps count-3">
+                    <div class="wizard-node" data-index="1"><div class="wizard-dot">1</div><span>Location</span></div>
+                    <div class="wizard-node" data-index="2"><div class="wizard-dot">2</div><span>Reference</span></div>
+                    <div class="wizard-node" data-index="3"><div class="wizard-dot">3</div><span>Assignment</span></div>
+                </div>
+            </div>
+
+            <div class="sheet-body">
+                <section class="sheet-step" data-step="1">
+                    <div class="subsection">
+                        <h4>Location Information</h4>
+                        <div class="field-grid">
+                            <div class="field"><label>Initiator *</label><input class="input" value="Select Representative" /></div>
+                            <div class="field"><label>Market Area Name *</label><input class="input" placeholder="e.g. Amanora Park Town" /></div>
+                            <div class="field"><label>Expected Number of Stalls *</label><input class="input" type="number" placeholder="e.g. 45" /></div>
+                            <div class="field-grid two full">
+                                <div class="field"><label>PIN Code *</label><input class="input" placeholder="4110XX" /></div>
+                                <div class="field"><label>District *</label><input class="input" placeholder="Pune" /></div>
+                            </div>
+                            <div class="field"><label>Taluka *</label><input class="input" placeholder="Haveli" /></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="2">
+                    <div class="subsection">
+                        <h4>Primary Reference Details</h4>
+                        <div class="field-grid">
+                            <div class="field"><label>Primary Reference Person Name *</label><input class="input" placeholder="Rajesh Kumar" /></div>
+                            <div class="field-grid two full">
+                                <div class="field"><label>Designation *</label><input class="input" placeholder="Secretary" /></div>
+                                <div class="field"><label>Organization *</label><input class="input" placeholder="Residency/Society Name" /></div>
+                            </div>
+                            <div class="field"><label>Mobile Number *</label><input class="input" placeholder="9876543210" /></div>
+                            <div class="field full">
+                                <label>Visit Type</label>
+                                <div class="option-pills">
+                                    <div class="option-pill active">Physical</div>
+                                    <div class="option-pill">Telephonic</div>
+                                    <div class="option-pill">Brokerage</div>
+                                </div>
+                            </div>
+                            <div class="field full"><label>Visit Feedback / Notes</label><textarea class="textarea" placeholder="Add context for assignment team..."></textarea></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="3">
+                    <div class="subsection">
+                        <h4>Assignment</h4>
+                        <div class="field-grid">
+                            <div class="field"><label>Assign Officer *</label><input class="input" placeholder="Select officer" /></div>
+                            <div class="field"><label>Priority *</label><select class="select"><option>Normal</option><option>High</option><option>Critical</option></select></div>
+                            <div class="field"><label>Preferred Visit Date *</label><input class="input" placeholder="dd/mm/yyyy" /></div>
+                            <div class="field full"><label>Internal Comments</label><textarea class="textarea" placeholder="Add handoff notes for assignee..."></textarea></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="sheet-footer">
+                <div class="sheet-footer-row">
+                    <button class="button button-outline flow-back hidden" onclick="flowBack('proposal')">Back</button>
+                    <button class="button button-ghost" onclick="showToast('Draft saved for proposal')">Save Draft</button>
+                </div>
+                <div class="sheet-footer-main">
+                    <button class="button button-primary flow-next" onclick="flowNext('proposal')">Continue to Reference →</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- New Scouting Trip -->
+    <div id="scoutingModal" class="modal" data-flow="scouting">
+        <div class="sheet">
+            <header class="sheet-header">
+                <div class="sheet-title-row">
+                    <h2 class="sheet-title">New Scouting Trip</h2>
+                    <button class="icon-btn" onclick="closeFlow('scouting')"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <div class="sheet-meta"><span>Proposal No: WGM-2023-089</span><span>•</span><span>Initiator: Aniket Sharma</span></div>
+            </header>
+
+            <div class="wizard-shell">
+                <div class="wizard-head"><span class="lead">Basic Details</span><span id="scoutingCounter">Step 1 of 4</span></div>
+                <div class="wizard-track"><div class="wizard-progress-fill"></div></div>
+                <div class="wizard-steps count-4">
+                    <div class="wizard-node" data-index="1"><div class="wizard-dot">1</div><span>Basic</span></div>
+                    <div class="wizard-node" data-index="2"><div class="wizard-dot">2</div><span>POC</span></div>
+                    <div class="wizard-node" data-index="3"><div class="wizard-dot">3</div><span>Location</span></div>
+                    <div class="wizard-node" data-index="4"><div class="wizard-dot">4</div><span>Action</span></div>
+                </div>
+            </div>
+
+            <div class="sheet-body">
+                <div class="static-card">
+                    <div class="field-grid two">
+                        <div class="kv"><span class="k">Proposal No</span><span class="v">WGM-2023-089</span></div>
+                        <div class="kv"><span class="k">Initiator</span><span class="v">Aniket Sharma</span></div>
+                        <div class="kv"><span class="k">Market Area Name</span><span class="v">Hadapsar East</span></div>
+                        <div class="kv"><span class="k">PIN Code</span><span class="v">411028</span></div>
+                        <div class="kv"><span class="k">Reference Name</span><span class="v">Mr. Rajesh Kulkarni</span></div>
+                        <div class="kv"><span class="k">Designation</span><span class="v">Estate Manager</span></div>
+                        <div class="kv full"><span class="k">Contact</span><span class="v">+91 98765 43210</span></div>
+                    </div>
+                </div>
+                <section class="sheet-step" data-step="1">
+                    <div class="subsection">
+                        <h4>Basic Details</h4>
+                        <div class="field-grid two">
+                            <div class="field"><label>Date & Time</label><input class="input" value="16 Feb 2025, 10:30 AM" /></div>
+                            <div class="field"><label>Performed By</label><input class="input" value="Aniket Sharma" /></div>
+                            <div class="field"><label>Location Name</label><input class="input" value="Amanora Mall Corner" /></div>
+                            <div class="field"><label>Ownership Type</label><input class="input" value="Private Owned" /></div>
+                            <div class="field"><label>Pick on Map</label><button class="button button-outline"><span class="material-symbols-outlined">my_location</span>Pick on Map</button></div>
+                            <div class="field"><label>Map Link / Lat-Long</label><input class="input" placeholder="Paste map link or coordinates" /></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="2">
+                    <div class="subsection">
+                        <h4>POC Details</h4>
+                        <div class="field-grid two">
+                            <div class="field"><label>POC Full Name *</label><input class="input" placeholder="Enter point of contact" /></div>
+                            <div class="field"><label>Designation *</label><input class="input" placeholder="POC designation" /></div>
+                            <div class="field"><label>Organization *</label><input class="input" placeholder="Organization / Society name" /></div>
+                            <div class="field"><label>Contact Number *</label><input class="input" placeholder="10-digit mobile number" /></div>
+                            <div class="field"><label>Alternate Number</label><input class="input" placeholder="Optional alternate number" /></div>
+                            <div class="field full"><label>POC Notes</label><textarea class="textarea" placeholder="Context for handoff and approvals"></textarea></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="3">
+                    <div class="subsection">
+                        <h4>Location Details</h4>
+                        <div class="field-grid two">
+                            <div class="field"><label>Parking Availability</label><select class="select"><option>Available</option><option>Limited</option><option>Not Available</option></select></div>
+                            <div class="field"><label>Consumer Category</label><select class="select"><option>Premium</option><option>Middle Income</option><option>Mass</option></select></div>
+                            <div class="field full"><label>Competitors</label><textarea class="textarea" placeholder="List nearby competitors and distance"></textarea></div>
+                            <div class="field full"><label>Upload Photos</label><div class="upload-box"><span class="material-symbols-outlined">add_a_photo</span>Upload location images (JPG/PNG)</div></div>
+                            <div class="field full"><label>Upload Videos</label><div class="upload-box"><span class="material-symbols-outlined">movie</span>Upload walkthrough video (MP4, up to 100MB)</div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="4">
+                    <div class="subsection">
+                        <h4>Final Action</h4>
+                        <div class="field-grid two">
+                            <div class="field"><label>Follow Up Visit Required?</label><select class="select"><option>Yes</option><option>No</option></select></div>
+                            <div class="field"><label>Follow Up Date</label><input class="input" placeholder="dd/mm/yyyy" /></div>
+                            <div class="field"><label>Time Window</label><select class="select"><option>Morning</option><option>Afternoon</option><option>Evening</option></select></div>
+                            <div class="field full"><label>Notes / Remarks</label><textarea class="textarea" placeholder="Add final scouting recommendation"></textarea></div>
+                            <div class="field full">
+                                <label>Recommendation</label>
+                                <div class="option-pills">
+                                    <div class="option-pill active">Recommended</div>
+                                    <div class="option-pill">Needs Review</div>
+                                    <div class="option-pill">Not Feasible</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="sheet-footer">
+                <div class="sheet-footer-row">
+                    <button class="button button-outline flow-back hidden" onclick="flowBack('scouting')">Back</button>
+                    <button class="button button-ghost" onclick="showToast('Scouting trip draft saved')">Save Draft</button>
+                </div>
+                <div class="sheet-footer-main">
+                    <button class="button button-primary flow-next" onclick="flowNext('scouting')">Continue to POC Details →</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Send to Onboarding (Location Hunting flow) -->
+    <div id="pushModal" class="modal" data-flow="push">
+        <div class="sheet">
+            <header class="sheet-header">
+                <div class="sheet-title-row">
+                    <h2 class="sheet-title">Send to Onboarding</h2>
+                    <button class="icon-btn" onclick="closeFlow('push')"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;"><span class="draft-tag">Draft</span></div>
+                <div class="sheet-meta">
+                    <span>WGM-2023-089</span>
+                    <span>•</span>
+                    <span>Last saved: just now</span>
+                </div>
+            </header>
+
+            <div class="wizard-shell">
+                <div class="wizard-head"><span class="lead">Market Details</span><span id="pushCounter">Step 1 of 2</span></div>
+                <div class="wizard-track"><div class="wizard-progress-fill"></div></div>
+                <div class="wizard-steps count-2">
+                    <div class="wizard-node" data-index="1"><div class="wizard-dot">1</div><span>Market Details</span></div>
+                    <div class="wizard-node" data-index="2"><div class="wizard-dot">2</div><span>Legal</span></div>
+                </div>
+            </div>
+
+            <div class="sheet-body">
+                <div class="static-card">
+                    <div class="field-grid two">
+                        <div class="kv"><span class="k">Location Name</span><span class="v">Koregaon Park Central Plaza</span></div>
+                        <div class="kv"><span class="k">PIN Code</span><span class="v">411001</span></div>
+                        <div class="kv"><span class="k">Category</span><span class="v">Premium</span></div>
+                        <div class="kv"><span class="k">Address</span><span class="v">Lane 5, North Main Road, Pune</span></div>
+                        <div class="kv"><span class="k">Households</span><span class="v">2,500+</span></div>
+                        <div class="kv"><span class="k">Ownership Type</span><span class="v">Private</span></div>
+                        <div class="kv"><span class="k">Expected Outlets</span><span class="v">45 Stalls</span></div>
+                        <div class="kv"><span class="k">POC Full Name</span><span class="v">Mr. Rajesh Kulkarni</span></div>
+                        <div class="kv"><span class="k">Organization</span><span class="v">Amanora Park Residents Society</span></div>
+                        <div class="kv"><span class="k">Designation</span><span class="v">Estate Manager</span></div>
+                        <div class="kv"><span class="k">Contact Number</span><span class="v">+91 98765 43210</span></div>
+                    </div>
+                </div>
+
+                <section class="sheet-step" data-step="1">
+                    <div class="notice">
+                        <strong>Missing Required Fields</strong>
+                        <span>Please fill all fields marked with an asterisk (*) to continue.</span>
+                    </div>
+                    <div class="subsection">
+                        <h4>Market Identity</h4>
+                        <div class="field-grid two">
+                            <div class="field full"><label>Market Name *</label><input class="input" placeholder="e.g. Pune Central Organic Hub" /></div>
+                            <div class="field"><label>Market Type *</label><select class="select"><option>Select Type</option><option>Weekly Market</option><option>Daily Market</option></select></div>
+                            <div class="field"><label>Market Time *</label><input class="input" placeholder="--:-- --" /></div>
+                            <div class="field"><label>Market Commencement Date *</label><input class="input" placeholder="dd/mm/yyyy" /></div>
+                            <div class="field"><label>Manager *</label><input class="input" placeholder="Manager name" /></div>
+                        </div>
+                    </div>
+                    <div class="subsection">
+                        <h4>Operational Availability</h4>
+                        <div class="field">
+                            <label>Select Market Days *</label>
+                            <div class="option-pills">
+                                <div class="option-pill">Mon</div>
+                                <div class="option-pill">Tue</div>
+                                <div class="option-pill">Wed</div>
+                                <div class="option-pill">Thu</div>
+                                <div class="option-pill">Fri</div>
+                                <div class="option-pill active">Sat</div>
+                                <div class="option-pill active">Sun</div>
+                            </div>
+                        </div>
+                        <div class="field"><label>Finalized Rent *</label><input class="input" placeholder="₹ 30,000 / month" /></div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="2">
+                    <div class="subsection">
+                        <h4>Legal & Compliance</h4>
+                        <div class="field-grid two">
+                            <div class="field"><label>Document Type *</label><select class="select"><option>Select Type</option><option>Agreement</option><option>License</option></select></div>
+                            <div class="field"><label>Validity / Expiry Date *</label><input class="input" placeholder="dd/mm/yyyy" /></div>
+                            <div class="field full"><label>Upload Legal Documents</label><div class="upload-box"><span class="material-symbols-outlined">upload_file</span>Upload PDF/JPG (up to 10MB)</div></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="sheet-footer">
+                <div class="sheet-footer-row">
+                    <button class="button button-outline flow-back hidden" onclick="flowBack('push')">Back</button>
+                    <button class="button button-ghost" onclick="showToast('Send to Onboarding draft saved')">Save Draft</button>
+                </div>
+                <div class="sheet-footer-main">
+                    <button class="button button-primary flow-next" onclick="flowNext('push')">Continue to Legal →</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <!-- New Market Onboarding -->
+    <div id="onboardingModal" class="modal" data-flow="onboarding">
+        <div class="sheet">
+            <header class="sheet-header">
+                <div class="sheet-title-row">
+                    <h2 class="sheet-title">New Market Onboarding</h2>
+                    <button class="icon-btn" onclick="closeFlow('onboarding')"><span class="material-symbols-outlined">close</span></button>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;"><span class="draft-tag">Draft</span></div>
+                <div class="sheet-meta">
+                    <span>Auto ID: generated after save</span>
+                    <span>•</span>
+                    <span>Last saved: just now</span>
+                </div>
+            </header>
+
+            <div class="wizard-shell">
+                <div class="wizard-head"><span class="lead">Layout</span><span id="onboardingCounter">Step 1 of 4</span></div>
+                <div class="wizard-track"><div class="wizard-progress-fill"></div></div>
+                <div class="wizard-steps count-4">
+                    <div class="wizard-node" data-index="1"><div class="wizard-dot">1</div><span>Layout</span></div>
+                    <div class="wizard-node" data-index="2"><div class="wizard-dot">2</div><span>Outlet Configs</span></div>
+                    <div class="wizard-node" data-index="3"><div class="wizard-dot">3</div><span>Offers & Rates</span></div>
+                    <div class="wizard-node" data-index="4"><div class="wizard-dot">4</div><span>Additional Costs</span></div>
+                </div>
+            </div>
+
+            <div class="sheet-body">
+                <div class="static-card">
+                    <div class="field-grid two">
+                        <div class="kv"><span class="k">Location Name</span><span class="v">Koregaon Park Central Plaza</span></div>
+                        <div class="kv"><span class="k">PIN Code</span><span class="v">411001</span></div>
+                        <div class="kv"><span class="k">Category</span><span class="v">Premium</span></div>
+                        <div class="kv"><span class="k">Expected Outlets</span><span class="v">45 Stalls</span></div>
+                        <div class="kv"><span class="k">POC Full Name</span><span class="v">Mr. Rajesh Kulkarni</span></div>
+                        <div class="kv"><span class="k">Designation</span><span class="v">Estate Manager</span></div>
+                        <div class="kv"><span class="k">Contact Number</span><span class="v">+91 98765 43210</span></div>
+                        <div class="kv"><span class="k">Organization</span><span class="v">Amanora Park Residents Society</span></div>
+                        <div class="kv"><span class="k">Base Rent</span><span class="v">₹ 30,000 / month</span></div>
+                    </div>
+                </div>
+
+                <section class="sheet-step" data-step="1">
+                    <div class="subsection">
+                        <h4>Layout Details</h4>
+                        <div class="field-grid">
+                            <div class="field"><label>Layout Name *</label><input class="input" placeholder="Market layout version" /></div>
+                            <div class="field"><label>Layout Notes</label><textarea class="textarea" placeholder="Describe sectioning, entry points, and circulation"></textarea></div>
+                            <div class="field"><label>Layout Image Upload *</label><div class="upload-box"><span class="material-symbols-outlined">map</span>Upload Layout Image (JPG/PNG)</div></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="2">
+                    <div class="subsection">
+                        <h4>Outlet Configurations</h4>
+                        <div class="field-grid two">
+                            <div class="field"><label>Total Outlet Count *</label><input class="input" placeholder="e.g. 45" /></div>
+                            <div class="field"><label>Average Outlet Size *</label><input class="input" placeholder="e.g. 80 sq ft" /></div>
+                            <div class="field"><label>Booking Method *</label><select class="select"><option>Subscription</option><option>Bidding</option><option>Fixed Rent</option></select></div>
+                            <div class="field"><label>Rent (per month) *</label><input class="input" placeholder="₹ 30,000" /></div>
+                            <div class="field full"><label>Configuration Notes</label><textarea class="textarea" placeholder="Describe category mix, placement, and utilities"></textarea></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="3">
+                    <div class="subsection">
+                        <h4>Offers & Rates</h4>
+                        <div class="field-grid">
+                            <div class="field full"><label>Offer & Rate Notes *</label><textarea class="textarea" placeholder="Capture launch offers, promotional slabs, and rate strategy"></textarea></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sheet-step hidden" data-step="4">
+                    <div class="subsection">
+                        <h4>Additional Costs</h4>
+                        <div id="costRows" class="field-grid">
+                            <div class="cost-row">
+                                <div class="field">
+                                    <label>Cost Type</label>
+                                    <select class="select cost-type">
+                                        <option>Electricity</option>
+                                        <option>Parking</option>
+                                        <option>Security</option>
+                                        <option>Cleaning</option>
+                                        <option>Miscellaneous</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Amount</label>
+                                    <input class="input cost-amount" type="number" value="3000" oninput="recalcCosts()" />
+                                </div>
+                                <button class="button button-outline" onclick="removeCostRow(this)"><span class="material-symbols-outlined">remove</span></button>
+                            </div>
+                            <div class="cost-row">
+                                <div class="field">
+                                    <label>Cost Type</label>
+                                    <select class="select cost-type">
+                                        <option>Electricity</option>
+                                        <option>Parking</option>
+                                        <option>Security</option>
+                                        <option>Cleaning</option>
+                                        <option>Miscellaneous</option>
+                                    </select>
+                                </div>
+                                <div class="field">
+                                    <label>Amount</label>
+                                    <input class="input cost-amount" type="number" value="2000" oninput="recalcCosts()" />
+                                </div>
+                                <button class="button button-outline" onclick="removeCostRow(this)"><span class="material-symbols-outlined">remove</span></button>
+                            </div>
+                        </div>
+                        <button class="button button-outline" onclick="addCostRow()"><span class="material-symbols-outlined">add</span>Add Cost</button>
+                        <div class="field-grid two">
+                            <div class="field"><label>Base Rent</label><input class="input" value="₹ 30,000 / month" readonly /></div>
+                            <div class="field"><label>Total (system calculated)</label><input id="costTotal" class="input" value="₹ 35,000 / month" readonly /></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <footer class="sheet-footer">
+                <div class="sheet-footer-row">
+                    <button class="button button-outline flow-back hidden" onclick="flowBack('onboarding')">Back</button>
+                    <button class="button button-ghost" onclick="showToast('Market onboarding draft saved')">Save Draft</button>
+                </div>
+                <div class="sheet-footer-main">
+                    <button class="button button-primary flow-next" onclick="flowNext('onboarding')">Continue to Outlet Configurations →</button>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <div id="toastHost" class="toast-host"></div>
+
+    <script>
+        const tabTitleMap = {
+            dashboard: 'Dashboard',
+            proposal: 'Proposal Initiation',
+            hunting: 'Location Hunting',
+            finalization: 'Location Finalization',
+            onboarding: 'Market Onboarding'
+        };
+
+        const flowConfig = {
+            proposal: {
+                modalId: 'proposalModal',
+                max: 3,
+                labels: ['Location', 'Reference', 'Assignment'],
+                nextLabels: ['Continue to Reference →', 'Continue to Assignment →', 'Submit Proposal']
+            },
+            scouting: {
+                modalId: 'scoutingModal',
+                max: 4,
+                labels: ['Basic Details', 'POC Details', 'Location Details', 'Action'],
+                nextLabels: ['Continue to POC Details →', 'Continue to Location Details →', 'Continue to Action →', 'Submit Trip']
+            },
+            push: {
+                modalId: 'pushModal',
+                max: 2,
+                labels: ['Market Details', 'Legal'],
+                nextLabels: ['Continue to Legal →', 'Submit to Location Finalization']
+            },
+            onboarding: {
+                modalId: 'onboardingModal',
+                max: 4,
+                labels: ['Layout', 'Outlet Configurations', 'Offers & Rates', 'Additional Costs'],
+                nextLabels: ['Continue to Outlet Configurations →', 'Continue to Offers & Rates →', 'Continue to Additional Costs →', 'Send for Approval']
+            }
+        };
+
+        const flowState = {
+            proposal: 1,
+            scouting: 1,
+            push: 1,
+            onboarding: 1
+        };
+
+        function signIn() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('appScreen').classList.remove('hidden');
+            switchTab('dashboard');
+        }
+
+        function switchTab(tabKey) {
+            document.querySelectorAll('.tab-view').forEach(view => view.classList.remove('active'));
+            const next = document.getElementById(`tab-${tabKey}`);
+            if (next) next.classList.add('active');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.tab === tabKey);
+            });
+
+            document.getElementById('topbarTitle').textContent = tabTitleMap[tabKey] || 'Dashboard';
+            document.getElementById('appContent').scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('theme-dark');
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.textContent = document.body.classList.contains('theme-dark') ? 'light_mode' : 'dark_mode';
+            }
+        }
+
+        function showToast(message) {
+            const host = document.getElementById('toastHost');
+            const node = document.createElement('div');
+            node.className = 'toast';
+            node.textContent = message;
+            host.appendChild(node);
+            setTimeout(() => {
+                node.style.opacity = '0';
+                node.style.transform = 'translateY(8px)';
+                setTimeout(() => node.remove(), 180);
+            }, 2200);
+        }
+
+        function openFlow(flowKey) {
+            const config = flowConfig[flowKey];
+            if (!config) return;
+            flowState[flowKey] = 1;
+            renderFlow(flowKey);
+            document.getElementById(config.modalId).classList.add('active');
+            document.body.classList.add('lock-scroll');
+        }
+
+        function closeFlow(flowKey) {
+            const config = flowConfig[flowKey];
+            if (!config) return;
+            document.getElementById(config.modalId).classList.remove('active');
+            document.body.classList.remove('lock-scroll');
+        }
+
+        function flowNext(flowKey) {
+            const config = flowConfig[flowKey];
+            if (!config) return;
+            const current = flowState[flowKey];
+            if (current >= config.max) {
+                handleFlowSubmit(flowKey);
+                return;
+            }
+            flowState[flowKey] = current + 1;
+            renderFlow(flowKey);
+        }
+
+        function flowBack(flowKey) {
+            const config = flowConfig[flowKey];
+            if (!config) return;
+            const current = flowState[flowKey];
+            if (current <= 1) return;
+            flowState[flowKey] = current - 1;
+            renderFlow(flowKey);
+        }
+
+        function handleFlowSubmit(flowKey) {
+            if (flowKey === 'proposal') showToast('Proposal submitted successfully');
+            if (flowKey === 'scouting') showToast('New scouting trip submitted');
+            if (flowKey === 'push') showToast('Pushed to Location Finalization');
+            if (flowKey === 'onboarding') showToast('Sent for approval');
+            closeFlow(flowKey);
+        }
+
+        function renderFlow(flowKey) {
+            const config = flowConfig[flowKey];
+            const step = flowState[flowKey];
+            const modal = document.getElementById(config.modalId);
+            if (!modal) return;
+
+            modal.querySelectorAll('.sheet-step').forEach(section => {
+                section.classList.toggle('hidden', Number(section.dataset.step) !== step);
+            });
+
+            const counterId = `${flowKey}Counter`;
+            const counter = document.getElementById(counterId);
+            if (counter) counter.textContent = `Step ${step} of ${config.max}`;
+
+            const headerLead = modal.querySelector('.wizard-head .lead');
+            if (headerLead) headerLead.textContent = config.labels[step - 1];
+
+            const fill = modal.querySelector('.wizard-progress-fill');
+            if (fill) {
+                const pct = config.max === 1 ? 100 : ((step - 1) / (config.max - 1)) * 100;
+                fill.style.width = `${pct}%`;
+            }
+
+            modal.querySelectorAll('.wizard-node').forEach(node => {
+                const index = Number(node.dataset.index);
+                const dot = node.querySelector('.wizard-dot');
+                node.classList.remove('done', 'active');
+                if (index < step) {
+                    node.classList.add('done');
+                    if (dot) dot.textContent = '✓';
+                } else if (index === step) {
+                    node.classList.add('active');
+                    if (dot) dot.textContent = String(index);
+                } else if (dot) {
+                    dot.textContent = String(index);
+                }
+            });
+
+            const backBtn = modal.querySelector('.flow-back');
+            if (backBtn) backBtn.classList.toggle('hidden', step === 1);
+            const footerRow = modal.querySelector('.sheet-footer-row');
+            if (footerRow) footerRow.classList.toggle('single', step === 1);
+
+            const nextBtn = modal.querySelector('.flow-next');
+            if (nextBtn) nextBtn.textContent = config.nextLabels[step - 1];
+        }
+
+        function addCostRow() {
+            const wrap = document.getElementById('costRows');
+            const row = document.createElement('div');
+            row.className = 'cost-row';
+            row.innerHTML = `
+                <div class="field">
+                    <label>Cost Type</label>
+                    <select class="select cost-type">
+                        <option>Electricity</option>
+                        <option>Parking</option>
+                        <option>Security</option>
+                        <option>Cleaning</option>
+                        <option>Miscellaneous</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Amount</label>
+                    <input class="input cost-amount" type="number" value="0" oninput="recalcCosts()" />
+                </div>
+                <button class="button button-outline" onclick="removeCostRow(this)"><span class="material-symbols-outlined">remove</span></button>
+            `;
+            wrap.appendChild(row);
+            recalcCosts();
+        }
+
+        function removeCostRow(button) {
+            const rows = document.querySelectorAll('#costRows .cost-row');
+            if (rows.length <= 1) {
+                showToast('At least one cost row is required');
+                return;
+            }
+            button.closest('.cost-row').remove();
+            recalcCosts();
+        }
+
+        function recalcCosts() {
+            const base = 30000;
+            const extras = Array.from(document.querySelectorAll('.cost-amount')).reduce((sum, input) => {
+                const value = Number(input.value || 0);
+                return Number.isFinite(value) ? sum + value : sum;
+            }, 0);
+            const total = base + extras;
+            const field = document.getElementById('costTotal');
+            if (field) field.value = `₹ ${total.toLocaleString('en-IN')} / month`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            recalcCosts();
+            Object.keys(flowConfig).forEach(renderFlow);
+            document.querySelectorAll('.modal').forEach((modal) => {
+                modal.addEventListener('click', (event) => {
+                    if (event.target === modal) {
+                        closeFlow(modal.dataset.flow);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
